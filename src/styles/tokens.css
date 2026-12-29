@@ -1,0 +1,145 @@
+/* ==========================================================================
+   队内 7 维 UI 一致性设计令牌 (Design Tokens)
+   遵循《软件交互设计核心实践指南》：
+   1. 先黑白灰搭骨架，核心语义彩色严格克制（蓝/琥珀/红 + 低饱和绿状态）
+   2. 常规页面坚持浅底深字，严禁白底黄字、绿底黄字、无关装饰底纹
+   3. 单界面统一 1 种无衬线字体、1–2 种主要字号阶梯
+   4. 全局响应 [data-theme="high-contrast"] 与 [data-font-scale="large"]
+   ========================================================================== */
+
+:root,
+html[data-theme='light'] {
+  /* 字体家族（单界面统一标准无衬线体 + 等宽数字体） */
+  --font-sans: 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Cascadia Code', 'Consolas', 'SFMono-Regular', monospace;
+
+  /* 中性灰骨架色 */
+  --bg-page: #f5f7fa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-hover: #e8eef5;
+  --bg-disabled: #f1f5f9;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-disabled: #94a3b8;
+  --text-inverse: #ffffff;
+
+  --border-subtle: #e2e8f0;
+  --border-default: #cbd5e1;
+  --border-strong: #94a3b8;
+  --border-width: 1px;
+
+  /* 语义色：主色 / 信息蓝 */
+  --color-primary: #1d4ed8;
+  --color-primary-hover: #1e40af;
+  --color-primary-active: #1e3a8a;
+  --color-primary-bg: #eff6ff;
+  --color-primary-border: #bfdbfe;
+
+  /* 语义色：警告琥珀（深棕字配浅暖底，杜绝白底黄字） */
+  --color-warning: #92400e;
+  --color-warning-icon: #b45309;
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #f59e0b;
+
+  /* 语义色：危险 / 错误红 */
+  --color-danger: #b91c1c;
+  --color-danger-hover: #991b1b;
+  --color-danger-bg: #fef2f2;
+  --color-danger-border: #fca5a5;
+
+  /* 语义色：成功 / 正常绿（始终叠加图标与文字，不做单维编码） */
+  --color-success: #166534;
+  --color-success-icon: #15803d;
+  --color-success-bg: #f0fdf4;
+  --color-success-border: #86efac;
+
+  /* 焦点与阴影 */
+  --focus-ring: 0 0 0 3px rgba(29, 78, 216, 0.28);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.14);
+
+  /* 间距与圆角 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* 动效时长（严格落在 0.2s 附近，绝不超过 1s） */
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
+
+  /* 布局尺寸 */
+  --topbar-height: 3.75rem;
+  --sidebar-width: 15rem;
+}
+
+/* ==========================================================================
+   高对比度无障碍模式（全站生效，满足 WCAG AAA 级可读性）
+   ========================================================================== */
+html[data-theme='high-contrast'] {
+  --bg-page: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3f4f6;
+  --bg-hover: #e5e7eb;
+  --bg-disabled: #e5e7eb;
+
+  --text-primary: #000000;
+  --text-secondary: #111827;
+  --text-muted: #1f2937;
+  --text-disabled: #4b5563;
+  --text-inverse: #ffffff;
+
+  --border-subtle: #374151;
+  --border-default: #111827;
+  --border-strong: #000000;
+  --border-width: 2px;
+
+  --color-primary: #0b3aa8;
+  --color-primary-hover: #072878;
+  --color-primary-active: #051c54;
+  --color-primary-bg: #dbeafe;
+  --color-primary-border: #0b3aa8;
+
+  --color-warning: #713f12;
+  --color-warning-icon: #713f12;
+  --color-warning-bg: #fef3c7;
+  --color-warning-border: #92400e;
+
+  --color-danger: #990000;
+  --color-danger-hover: #730000;
+  --color-danger-bg: #fee2e2;
+  --color-danger-border: #990000;
+
+  --color-success: #0f5132;
+  --color-success-icon: #0f5132;
+  --color-success-bg: #dcfce7;
+  --color-success-border: #0f5132;
+
+  --focus-ring: 0 0 0 3px #000000;
+  --shadow-sm: none;
+  --shadow-md: 0 2px 0 #000000;
+  --shadow-lg: 0 6px 0 #000000;
+}
+
+/* ==========================================================================
+   字号阶梯（标准版 vs 大字关怀版，全站 rem 联动无截断）
+   ========================================================================== */
+html[data-font-scale='standard'] {
+  font-size: 16px;
+}
+
+html[data-font-scale='large'] {
+  font-size: 19px;
+}
+
+/* 尊重系统减少动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 1ms;
+    --duration-normal: 1ms;
+  }
+}
